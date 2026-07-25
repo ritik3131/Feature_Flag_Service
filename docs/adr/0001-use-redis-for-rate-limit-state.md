@@ -1,0 +1,3 @@
+# Use Redis for persistent rate-limit state
+
+Postgres is the source of truth for API-key records, while Redis is a disposable read-through cache for those records. Redis is also the authoritative store for token-bucket state because an in-memory limiter would reset and diverge across service instances, while Postgres would add a contended write to every request. The Redis deployment must use persistence, atomic bucket updates, and a memory policy that does not unexpectedly evict active quota state. If Redis is unavailable after a short timeout, the service fails closed with `503 RATE_LIMITER_UNAVAILABLE`; bypassing quotas could otherwise overload Postgres during a degraded-state traffic spike.

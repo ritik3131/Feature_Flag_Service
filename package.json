@@ -1,0 +1,44 @@
+{
+  "name": "feature-flag-service",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "build": "prisma generate && tsc -p tsconfig.build.json",
+    "dev": "tsx watch src/server.ts",
+    "predev": "prisma generate",
+    "prisma:migrate:deploy": "prisma migrate deploy",
+    "prisma:generate": "prisma generate",
+    "start": "node dist/server.js",
+    "pretest": "prisma generate",
+    "test": "vitest run",
+    "pretest:integration": "prisma generate",
+    "test:integration": "vitest run tests",
+    "test:watch": "vitest",
+    "pretypecheck": "prisma generate",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "7.9.0",
+    "@prisma/client": "7.9.0",
+    "dotenv": "17.4.2",
+    "express": "5.2.1",
+    "pg": "8.22.0",
+    "redis": "6.1.0",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.6",
+    "@types/node": "26.1.1",
+    "@types/supertest": "7.2.1",
+    "prisma": "7.9.0",
+    "supertest": "7.2.2",
+    "testcontainers": "12.0.4",
+    "tsx": "4.23.1",
+    "typescript": "7.0.2",
+    "vitest": "4.1.10"
+  }
+}
