@@ -1,1 +1,0 @@
--- Ticket 01 establishes an empty, versioned migration baseline.

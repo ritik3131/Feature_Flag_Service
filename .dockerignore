@@ -1,8 +1,0 @@
-node_modules
-dist
-coverage
-.git
-.scratch
-.env
-.env.*
-*.log

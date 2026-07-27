@@ -4,7 +4,7 @@
 
 **Blocked by:** 01 — Bootstrap a runnable Feature Flag Service.
 
-**Status:** ready-for-agent
+**Status:** claimed
 
 - [ ] Postgres stores each API Credential's public ID, SHA-256 secret hash, owner metadata, active state, bucket capacity, refill rate, and database-managed timestamps.
 - [ ] Database constraints require valid public IDs and positive bucket capacity and refill-rate values.
